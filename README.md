@@ -1,5 +1,7 @@
 # LeanTrade
 
+Live at https://leantrade.click
+
 A Flash Trade-style perpetuals desk on Anatoly Yakovenko's Lean rewrite of Percolator.
 
 LeanTrade is a trading interface. It shows live BTC-PERP and ETH-PERP markets on Solana mainnet, and it builds transactions that you sign in your own wallet: market picker, long and short, size and leverage, a liquidation preview, a positions table with PnL, and one-click close.

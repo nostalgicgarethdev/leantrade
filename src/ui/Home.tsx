@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { PublicKey } from "@solana/web3.js";
-import { HalftoneBg } from "./HalftoneBg";
+import { DotField, DotText, DotGlyph } from "./Dots";
 import { useReveal } from "./Chrome";
 import { conn, explorerAddr } from "./wallet";
 import { CFG, SYMBOLS, type Sym } from "../engine/client";
@@ -32,6 +32,7 @@ export function Home() {
   const [markets, setMarkets] = useState<Record<string, Mkt> | null>(null);
   const [err, setErr] = useState(false);
   useReveal(markets);
+  useEffect(() => { document.body.classList.add("lt-dark"); return () => document.body.classList.remove("lt-dark"); }, []);
   useEffect(() => {
     let on = true;
     (async () => {
@@ -56,105 +57,101 @@ export function Home() {
   const pill = anyActive ? "BTC and ETH perps live on Solana mainnet" : err ? "Solana mainnet" : markets ? "Markets not open right now" : "Reading Solana mainnet";
 
   return (
-    <main className="lp">
-      <section className="lp-hero lt-hero">
-        <HalftoneBg gap={16} />
-        <div className="wrap lt-hero-grid">
-          <div className="lt-hero-copy">
-            <span className={`lp-pill ${anyActive ? "on" : ""}`}><i />{pill}</span>
-            <h1 className="lp-h1 lt-h1">
-              <span className="ln"><span>Trade perps</span></span>
-              <span className="ln"><span>on <em>proven code.</em></span></span>
-            </h1>
-            <p className="lp-lede lt-lede">
-              LeanTrade is a Flash Trade-style desk on Toly's Lean 4 rewrite of Percolator. Long or short BTC and ETH, see your liquidation price before you sign, close in one click.
-            </p>
-            <div className="lp-cta lt-cta">
-              <EnterDesk className="lp-btn primary" />
-              <a href="/proofs" className="lp-btn">Read the proofs</a>
-            </div>
-            <p className="lp-meta lt-meta">
-              <span>Program</span> <a href={explorerAddr(CFG.percolator)} target="_blank" rel="noreferrer">{short(CFG.percolator)}</a>
-              <b>·</b><span>percolator-lean</span> <a href={CFG.leanRepo} target="_blank" rel="noreferrer">{LEAN_SOURCE_COMMIT}</a>
-            </p>
+    <main className="lt">
+      <section className="lt-hero2">
+        <DotField gap={18} />
+        <div className="wrap lt-hero2-in">
+          <span className={`lt-pill ${anyActive ? "on" : ""}`}><i />{pill}</span>
+          <h1 className="lt-h1">Trade perps<br />on <em>proven code.</em></h1>
+          <p className="lt-lede">
+            LeanTrade is a Flash Trade-style desk on Toly's Lean 4 rewrite of Percolator. Long or short BTC and ETH, see your liquidation price before you sign, close in one click.
+          </p>
+          <div className="lt-cta">
+            <EnterDesk className="lt-btn primary" />
+            <a href="/proofs" className="lt-btn">Read the proofs</a>
           </div>
-          <div className="lt-hero-art" aria-hidden="true">
-            <div className="lt-orb" />
-            <img src="/l-hero.webp" width={640} height={640} alt="" />
-          </div>
+          <p className="lt-meta">
+            <span>Program</span> <a href={explorerAddr(CFG.percolator)} target="_blank" rel="noreferrer">{short(CFG.percolator)}</a>
+            <b>·</b><span>percolator-lean</span> <a href={CFG.leanRepo} target="_blank" rel="noreferrer">{LEAN_SOURCE_COMMIT}</a>
+          </p>
         </div>
-        <div className="wrap lp-shot-wrap">
-          <figure className="lp-shot">
-            <div className="lp-shot-bar"><span /><span /><span /><em>leantrade-app.vercel.app/trade</em></div>
+      </section>
+
+      <section className="lt-desk">
+        <div className="wrap">
+          <figure className="lt-shot reveal">
+            <div className="lt-shot-bar"><span /><span /><span /><em>leantrade.click/trade</em></div>
             <a href="/trade" aria-label="Open the desk">
               <img src="/desk-preview.webp" srcSet="/desk-preview-sm.webp 1320w, /desk-preview.webp 2640w" sizes="(max-width: 1240px) 100vw, 1200px" width={2640} height={1512} alt="The LeanTrade trading desk: BTC-PERP chart, long and short toggle, leverage slider and liquidation price" />
             </a>
           </figure>
-          <figcaption className="lp-cap">The desk, captured from the live site.</figcaption>
+          <p className="lt-cap">The desk, captured from the live site.</p>
         </div>
       </section>
 
-      <section className="lp-sec lp-feat">
-        <div className="wrap lp-split">
-          <div className="reveal">
-            <span className="lp-eyebrow">The desk</span>
-            <h2 className="lp-h2">One panel.<br /><em>No ceremony.</em></h2>
+      <section className="lt-sec">
+        <div className="wrap">
+          <div className="lt-head reveal">
+            <span className="lt-eyebrow">The desk</span>
+            <h2 className="lt-h2">One panel. <em>No ceremony.</em></h2>
           </div>
-          <ol className="lp-rows">
-            {FEATURES.map((f) => (
-              <li className="reveal" key={f.n}>
-                <span className="lp-n">{f.n}</span>
-                <div><h3>{f.title}</h3><p>{f.body}</p></div>
-              </li>
+          <div className="lt-feats">
+            {FEATURES.map((f, i) => (
+              <article className="lt-feat reveal" key={f.n}>
+                <DotGlyph kind={i as 0 | 1 | 2} />
+                <h3>{f.title}</h3><p>{f.body}</p>
+              </article>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <section className="lp-proof">
-        <HalftoneBg gap={18} strength={0.8} />
-        <div className="wrap lp-proof-in">
-          <div className="lp-proof-art reveal"><div className="lt-big"><b>444</b><span>public theorems</span></div></div>
-          <div className="lp-proof-copy">
-            <span className="lp-eyebrow">Proven in Lean</span>
-            <h2 className="lp-h2 reveal">Every rule the engine runs on, <em>proven.</em></h2>
-            <dl className="lp-figs reveal">
+      <section className="lt-sec lt-proof">
+        <div className="wrap lt-proof-in">
+          <div className="lt-proof-art reveal">
+            <DotText text="444" />
+            <span>public theorems</span>
+          </div>
+          <div className="lt-proof-copy">
+            <span className="lt-eyebrow">Proven in Lean</span>
+            <h2 className="lt-h2 reveal">Every rule the engine runs on, <em>proven.</em></h2>
+            <dl className="lt-figs reveal">
               <div><dt>public theorems</dt><dd>444</dd></div>
               <div><dt>sorry</dt><dd>0</dd></div>
               <div><dt>custom axioms</dt><dd>0</dd></div>
             </dl>
-            <p className="lp-src">Counts as stated in the <a href={CFG.leanRepo} target="_blank" rel="noreferrer">percolator-lean</a> repo. "Sorry" is Lean's word for a skipped proof step.</p>
-            <ul className="lp-thms reveal">
+            <p className="lt-src">Counts as stated in the <a href={CFG.leanRepo} target="_blank" rel="noreferrer">percolator-lean</a> repo. "Sorry" is Lean's word for a skipped proof step.</p>
+            <ul className="lt-thms reveal">
               {THEOREMS.map((t) => <li key={t.name}><code>{t.name}</code><p>{t.says}</p></li>)}
             </ul>
-            <p className="lp-caveat">Formally verified is not audited. The proofs cover the modelled spec, not the compiler, the runtime, or this website.</p>
-            <a className="lp-link" href="/proofs">See all the proofs and the live chain read</a>
+            <p className="lt-caveat">Formally verified is not audited. The proofs cover the modelled spec, not the compiler, the runtime, or this website.</p>
+            <a className="lt-link" href="/proofs">See all the proofs and the second-VM check</a>
           </div>
         </div>
       </section>
 
-      <section className="lp-sec lp-live">
+      <section className="lt-sec">
         <div className="wrap">
-          <div className="lp-head reveal">
-            <span className="lp-eyebrow">On chain now</span>
-            <h2 className="lp-h2">Toly's markets. <em>Your wallet.</em></h2>
+          <div className="lt-head reveal">
+            <span className="lt-eyebrow">On chain now</span>
+            <h2 className="lt-h2">Toly's markets. <em>Your wallet.</em></h2>
             <p>BTC and ETH perpetuals run on Toly's Round 4 Lean program on Solana mainnet. LeanTrade didn't create them and holds no admin key.</p>
           </div>
-          <div className="lp-mkts reveal">
+          <div className="lt-mkts reveal">
             {SYMBOLS.map((s) => {
               const m = markets?.[s];
               const open = m && m.status === STATUS.ACTIVE;
               const oi = m ? (Number(m.oiLong) + Number(m.oiShort)) / 1e6 * (Number(m.mark) / 1e6) : 0;
               return (
-                <a className="lp-mkt" href="/trade" key={s}>
-                  <div className="lp-mkt-top"><h3>{s}-PERP</h3><span className={`lp-st ${open ? "on" : ""}`}>{open ? "Active" : m ? "Not open" : err ? "Unavailable" : "Reading"}</span></div>
-                  <div className="lp-mkt-px num">{m ? fmtPx(s, m.mark) : "—"}</div>
-                  <div className="lp-mkt-sub"><span>On-chain mark</span><span className="num">OI {m ? fmtUsd(oi, 0) : "—"}</span></div>
+                <a className="lt-mkt" href="/trade" key={s}>
+                  <div className="lt-mkt-top"><h3>{s}-PERP</h3><span className={`lt-st ${open ? "on" : ""}`}>{open ? "Active" : m ? "Not open" : err ? "Unavailable" : "Reading"}</span></div>
+                  <div className="lt-mkt-px num">{m ? fmtPx(s, m.mark) : "—"}</div>
+                  <div className="lt-mkt-sub"><span>On-chain mark</span><span className="num">OI {m ? fmtUsd(oi, 0) : "—"}</span></div>
                 </a>
               );
             })}
           </div>
-          <div className="lp-trust reveal">
+          <div className="lt-trust reveal">
             <div><h3>No keys held</h3><p>LeanTrade never takes custody. Collateral sits in the program's vault, not with us.</p></div>
             <div><h3>Your wallet signs</h3><p>Every deposit, open and close is a transaction you sign against the Lean program.</p></div>
             <div><h3>Not an audit</h3><p>Books are small and collateral is real USDC. Trade only what you can afford to lose.</p></div>
@@ -162,11 +159,13 @@ export function Home() {
         </div>
       </section>
 
-      <section className="lp-end">
-        <div className="wrap lp-end-in reveal">
-          <p className="lp-bounty">Toly put <a href={CFG.bountyPost} target="_blank" rel="noreferrer">$4,206.90</a> on breaking the live program.</p>
-          <h2 className="lp-h2">Trade on <em>proven code.</em></h2>
-          <div className="lp-cta"><EnterDesk className="lp-btn primary" /><a className="lp-btn" href={explorerAddr(CFG.percolator)} target="_blank" rel="noreferrer">Program on Solana</a></div>
+      <section className="lt-end">
+        <DotField gap={22} className="soft" />
+        <div className="wrap lt-end-in reveal">
+          <img src="/l-hero.webp" width={160} height={160} alt="" aria-hidden="true" />
+          <p className="lt-bounty">Toly put <a href={CFG.bountyPost} target="_blank" rel="noreferrer">$4,206.90</a> on breaking the live program.</p>
+          <h2 className="lt-h2">Trade on <em>proven code.</em></h2>
+          <div className="lt-cta"><EnterDesk className="lt-btn primary" /><a className="lt-btn" href={explorerAddr(CFG.percolator)} target="_blank" rel="noreferrer">Program on Solana</a></div>
         </div>
       </section>
     </main>
