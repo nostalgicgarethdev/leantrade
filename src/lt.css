@@ -99,3 +99,21 @@ body.lt-dark .devstrip, body.lt-dark .dev-strip { background: #120e24; color: #b
 .lt .lt-cta, .lt .lt-meta { justify-content: flex-start; }
 .lt .lt-end .lt-cta { justify-content: center; }
 .lt .lt-lede { margin: 0; }
+
+/* CA strip: night bar with a fine dot texture, on every page */
+.ca-strip { position: relative; background: #0d0a1a; border-top: 0; border-bottom: 1px solid rgba(185,166,255,.14); color: #c6bfe0; overflow: hidden; }
+.ca-strip::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(185,166,255,.22) 1px, transparent 1.4px); background-size: 8px 8px; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%); opacity: .5; pointer-events: none; }
+.ca-strip .ca-row { position: relative; gap: 8px 14px; min-height: 40px; font-size: 12.5px; }
+.ca-strip .ca-tick { font-family: var(--f-serif); font-style: italic; font-weight: 500; font-size: 16px; color: #f3efff; }
+.ca-strip .ca-addr { font-family: var(--f-mono), ui-monospace, monospace; font-size: 12px; color: #c9b8ff; background: rgba(185,166,255,.08); padding: 3px 9px; border-radius: 6px; overflow-wrap: anywhere; }
+.ca-strip .ca-copy { height: 24px; padding: 0 11px; border-radius: 99px; background: #f3efff; color: #140f29; box-shadow: none; font-size: 11.5px; font-weight: 600; }
+.ca-strip .ca-copy:hover { background: #fff; }
+.ca-strip .ca-link { color: #f3efff; font-weight: 600; }
+.ca-strip .ca-na { color: #857ea5; font-size: 11.5px; }
+.foot-ca code { color: inherit; }
+body.lt-dark .foot-ca code { color: #c9b8ff; }
+@media (max-width: 640px) {
+  .ca-strip .ca-row { gap: 6px 8px; padding-top: 7px; padding-bottom: 7px; }
+  .ca-strip .ca-addr { font-size: 10.5px; flex: 1 1 100%; text-align: center; padding: 3px 6px; }
+  .ca-strip .ca-na { width: auto; }
+}
